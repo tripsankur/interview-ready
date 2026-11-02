@@ -111,4 +111,4 @@ Question twenty-seven. Do you have any questions for us?
 (Pause: answer out loud.)
 Model answer: always yes. What does the first engagement look like, and is it sold? How is the role split between pre-sales and delivery? What are customers asking for most right now? And how do you measure success in the first six months?
 
-That's the drill, and the end of the series. Before each interview: replay episode one for the method, rehearse the pitch from episode two out loud with a timer, and run this drill once more. Lead with a headline, prove it with your own work, name the trade-off, and let them choose where to go next. Good luck.
+That's the drill, and the end of the core series. Episode twelve covers the Databricks Solutions Architect round and the A I builder toolkit. Before each interview: replay episode one for the method, rehearse the pitch from episode two out loud with a timer, and run this drill once more. Lead with a headline, prove it with your own work, name the trade-off, and let them choose where to go next. Good luck.

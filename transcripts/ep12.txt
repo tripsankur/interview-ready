@@ -1,0 +1,118 @@
+Episode 12. The Databricks Solutions Architect round, and the AI builder toolkit
+
+
+This episode prepares you for a hiring manager interview for a Databricks Solutions Architect role, and then gives you the basics behind any AI builder story: local models, AI coding agents, and the protocols agents use. As always, pause when you hear the gap, answer out loud, then compare.
+
+Part one. What the hiring manager is scoring.
+
+Databricks tells candidates the hiring manager will look at six focus areas. One: an AI builder mindset, meaning you build with AI yourself, not just talk about it. Two: data and AI industry expertise, meaning you understand a customer's industry, its regulations and what moves its numbers. Three: customer advisor and pre-sales skills, meaning discovery, being a trusted advisor, and winning over sceptical technical people. Four: execution and driving adoption and consumption, meaning you get things into production and usage grows. Five: bias for action, meaning you ship a thin version fast and iterate. And six: team fit, meaning low ego, helping others, and raising the bar.
+
+Why does consumption matter so much? Because Databricks earns money when customers run workloads, not when they sign. So the chain is: discovery, a technical win, a use case live in production, consumption growing, then the next use case. Solutions Architect job ads ask for a record of platform adoption and consumption growth, and technical wins in competitive situations. So in every story, talk about things that went live and kept growing, not just designs. Production users, record volumes and adoption are your consumption evidence.
+
+Databricks' culture principles line up with these areas. They are: we are customer obsessed, we raise the bar, we are truth seeking, we operate from first principles, we bias for action, and we put the company first. Use one or two of those phrases naturally. Don't recite the list.
+
+Part two. The three-minute About Me.
+
+They asked for three minutes: your role, a career summary, and highlights. Build it in five beats. Beat one: who you are today, your role, your team, and your years in data. Beat two: where you started, and the industries you've worked in, in one sentence each. Beat three: the platforms you run today, with scale numbers: sources, users, records. If your employer is a Databricks customer, say you've been on the customer side, because that's an advantage. Beat four: you build with AI yourself. Name one real project and what it does. And beat five: why this role. For years you've been the person on the customer side turning a platform into outcomes. The Solutions Architect role is that same job, done for many customers, at the point where decisions get made.
+
+Practise it with a timer. Three minutes is a hard ceiling. And have a sixty-second version that keeps only beats three and five, in case they cut you short.
+
+Now, why Databricks. Pause and answer.
+(Pause: answer out loud.)
+Here's a model answer. "Three reasons. First, I've seen it work from the customer side. I've seen one platform replace a warehouse, a Hadoop estate and a lot of copies, with one governance layer over all of it. I believe the lakehouse argument because I've lived it. Second, the direction. The next wave is agents and apps running on governed enterprise data, and Databricks is the one platform where data, governance, models, agents and now operational databases sit together, on open formats. That's what I build in my own time. Third, the moment. Databricks is investing heavily in Australia and New Zealand, and customers here are moving from pilots to production. I'd rather help them get there."
+
+Facts to have ready, but use one or two at most. Databricks passed a seven billion US dollar revenue run rate in mid twenty twenty-six, growing more than eighty percent a year, and is free cash flow positive. It raised five billion dollars at a one hundred and ninety billion dollar valuation in August twenty twenty-six. It has more than twenty thousand customers. And in May twenty twenty-six it committed three hundred million US dollars to Australia and New Zealand over three years, with a new Sydney office, about a hundred and fifty new hires, and a goal to train a hundred thousand people. The chief executive, Ali Ghodsi, has said it will go public, just not in twenty twenty-six.
+
+Part three. STAR stories in their format.
+
+Databricks gave a template, so use their words. Situation: "In my previous role at X, we had…". Task: "I was responsible for…". Action: "I did A, B and C," with concrete actions and the trade-off you made. Result: "As a result, we achieved…," with impact, numbers and a lesson. The trade-off is what gets scored, so say it out loud.
+
+Have two stories for each focus area. Here are the shapes, with model answers. Use your own numbers.
+
+AI builder. Tell me about something you've built with AI. Pause and answer.
+(Pause: answer out loud.)
+"In my current role, we had a lot of repetitive pipeline work. Every new source arrives with an interface contract, and an engineer hand-writes the mappings and the pipeline code. I was responsible for finding a faster way, so I built a pipeline generator. I did three things. First, I split the problem. The language model does what it's good at: reading a messy contract and proposing a structured mapping spec. Then deterministic templates render the actual pipeline code, so the output is always consistent and reviewable. I didn't let the model write production code directly, because it isn't repeatable. Second, the spec is the contract between the two halves, and a human approves it, so an engineer stays accountable. Third, I validate every mapping against the source schema, so the model can't invent columns. As a result, new pipelines take a fraction of the time. The lesson I'd bring to customers: put the model where judgement is needed, and keep rules and code where correctness is needed."
+
+Your second AI builder story can be about running agents on local models. The judgement to show is privacy and routing: private data stays with a local model, harder reasoning goes to a frontier model, and you sequenced the build so you weren't debugging two things at once. Finish with the point that the hard parts of agents aren't the model. They're memory, permissions, evaluation and routing, which is exactly what Unity Catalog, Unity Gateway and M L flow tracing solve on Databricks.
+
+Industry expertise. Pause and answer: how did you solve a regulatory data problem in your industry?
+(Pause: answer out loud.)
+"We had customer identifiers in the lakehouse. Analysts needed them for joins, but holding them in clear text was a risk the business couldn't accept. I was responsible for protecting them without breaking analytics. I chose deterministic, keyed tokenisation, so the same customer always gets the same token and joins still work. The trade-off is that deterministic tokens are weaker than random ones, so the keys sit in a separate vault, and only approved services can detokenise. And I built it into the ingestion framework, so every load is protected by default. As a result, billions of records were protected, with no change to how analysts query. What I'd do differently: design key rotation in from day one." For a second industry story, use a different sector you know, and name its regulations: for banking in Australia, that's APRA's information security and operational risk standards, and the Consumer Data Right.
+
+Customer advisor. Pause and answer: tell me about winning over a sceptical stakeholder.
+(Pause: answer out loud.)
+"We had a new platform holding regulated data, and nothing could go live until the security team certified it. They were cautious. I was responsible for getting it certified without a months-long stalemate. I did three things. I brought security in at design, not at the end, and turned their requirements into acceptance criteria. I showed them, not just told them: I demonstrated grants, row filters and column masks on real tables, so they could see who sees what. And I ran the change, vendor and security engagements as one plan with clear owners. As a result, the platform was certified and launched on time. In pre-sales, the security team is often the real decision maker, and I know how to turn them into a sponsor." Your second advisor story: persuading business owners to delete data they wanted to keep, by framing it in their terms, the cost and regulatory risk of keeping it.
+
+Adoption and consumption. Pause and answer: tell me about getting a platform or standard adopted.
+(Pause: answer out loud.)
+"Teams wanted to build data apps, but there was no standard, and security was close to blocking them. I was responsible for letting them build safely without my team becoming a bottleneck, and I had no authority over those teams. I wrote the standard together with security. I built it into the deployment pipeline, so the secure way was also the easiest way. And I ran pilots with two early teams, fixed what annoyed them, and used them as references. As a result, dozens of builders now release through it. That's adoption: a new workload type went from blocked to standard practice. People adopt a platform when it saves them time." Your second adoption story: consolidating old platforms onto one, with reconciliation built in, so data owners trusted the cutover and every team then built on the new platform.
+
+Bias for action. Pause and answer: tell me about moving fast.
+(Pause: answer out loud.)
+"Business teams had to ask engineers every time they needed archived data, and each request took days. Instead of a long requirements phase, I sat with the teams raising the most requests and scoped a thin first version around their top three needs. I chose a data app with on-behalf-of authentication, so every user sees only what governance already allows. That meant security didn't need a new review model, and that's what let us move fast. We shipped early and improved it weekly. The trade-off was knowingly leaving features out. As a result, we went from idea to production in about two months. A working version in users' hands beats a perfect design document, and that's how I'd run a proof of concept."
+
+Team fit. Pause and answer: tell me about raising a team's standards.
+(Pause: answer out loud.)
+"I led a small team where delivery was inconsistent. I introduced code reviews and wrote the engineering standards together with the team, rather than handing them down. I paired with the junior engineers, and I personally tuned the slowest Spark jobs, so the team could see the standards working. The trade-off was my own time. As a result, sprint delivery and job performance both went up measurably. Standards stick when the team helps write them." Your second team story: a disagreement settled with evidence. Each side writes up their option against the same criteria, you review them together with the data, record the decision, and the person whose option won leads the demo.
+
+Part four. The other hiring manager questions.
+
+Databricks' own interview guide says the hiring manager also covers knowledge of Databricks offerings, deals won and lost, and building and scaling a business.
+
+Tell me about a deal you won and one you lost. Pause and answer.
+(Pause: answer out loud.)
+"I haven't carried a sales quota, but I've had to win internal deals the same way: a business case, a technical decision, a platform choice. I won one by putting a working demo in front of the sponsor and framing the risk. I lost one because I led with the technology instead of the business outcome. Now I always start with the outcome and who signs off." Be honest that you haven't sold. Translating your experience is better than overclaiming.
+
+How would you run discovery with a new customer? Pause and answer.
+(Pause: answer out loud.)
+"I'd prepare first: their annual report, their industry's regulation, what they run today. In the meeting, I'd ask about business outcomes before technology: what decision or process they want to improve, how they measure it, and what it costs them today. Then people: who owns the budget, who decides technically, and who could block it, usually security or architecture. Then the data and platform: sources, volumes, freshness, current tools, cloud and security rules. And I'd finish by agreeing one or two use cases with a clear success measure and a date."
+
+The customer has five possible use cases. Which first? The short answer: score each on value and feasibility, and start with the one that's high on both. It wins a champion, and once the data's on the platform, the next use cases are cheaper. Avoid starting with the most impressive one if its data isn't ready.
+
+The customer says Databricks is too expensive. Pause and answer.
+(Pause: answer out loud.)
+"I'd take it seriously and ask what they're comparing against, because it's usually list price rather than total cost. I'd look at the total cost of ownership: copies of data they no longer keep, tools they can switch off, engineering time saved. I'd show the cost controls: serverless so they don't pay for idle clusters, budgets and tags, and system tables so every team sees its own spend. And I'd be honest that ungoverned consumption can overrun, which is why I set guardrails up in the proof of concept, not after."
+
+The customer is also looking at Snowflake or Microsoft Fabric. Never knock the competitor; go back to the requirements. Concede their strength: Snowflake is a simple, SQL-first warehouse, and Fabric has native Power B I and capacity billing. Then the Databricks angle: open formats, so data isn't locked in; one platform for engineering, streaming, machine learning, agents and now operational databases with Lakebase; Unity Catalog governance across clouds and engines; and free warehouse migration with LakeBridge. On Azure, Azure Databricks is a first-party service, so it isn't either-or. Then prove it with their data in a proof of concept, not slides.
+
+How would you drive consumption after the deal? Get the first use case into production with the customer's own team doing the work. Set the foundations up once, so every new use case reuses them: governance, C I C D with bundles, cost guardrails. Keep a use-case plan with the account team, run enablement, and watch usage. You want consumption that grows because the customer gets value, not runaway clusters they'll resent at renewal.
+
+And what's your biggest gap? Name it honestly: direct pre-sales, never having worked alongside an account executive. Then bridge it: discovery, design, winning over technical stakeholders and getting things into production are the core of the job, and you've done them for years. Mention any certification you've booked.
+
+Part five. The four prep resources, in a minute each.
+
+Ali Ghodsi's lakehouse talk. Data lakes were cheap and open but became swamps, with no quality or governance. Warehouses were reliable for B I but expensive, poor with unstructured data, and weak for machine learning. Running both meant copies, stale data and governance risk. The lakehouse puts warehouse features, like acid transactions, performance and security, on open lake storage, so one copy of the data serves B I and A I. Start with one use case; no rip-and-replace. In twenty twenty-three this became the Data Intelligence Platform, which adds A I that understands what your data means.
+
+Democratizing L L Ms with MosaicML. Databricks bought MosaicML in July twenty twenty-three for about one point three billion dollars. The idea: every company should be able to build, own and secure A I on its own data, keeping control of its intellectual property, instead of renting it from a few labs. That led to D B R X, an open model, and today it lives on in Agent Bricks, which builds agents with automatic evaluation and optimisation, and in serverless G P U training.
+
+Customer stories. Know a few from Australia. Virgin Australia deployed machine learning ninety percent faster and cut mishandled bags by forty-four percent. Seven West Media grew daily active users on its streaming service by forty percent, and a Genie space answered four hundred questions in thirty days, cutting the data team's inbox by thirty-five percent. AusNet halved its platform cost. N A B calls the lakehouse the backbone of its data modernisation. Telstra uses Unity Catalog for lineage and data sharing across clouds. And the City of Melbourne runs more than seven hundred datasets in production.
+
+The Data Lakehouse for Dummies, second edition. Remember its ten reasons as your executive checklist: end data silos; one platform for warehousing, B I, transactions, machine learning and A I; open, unified governance; collaboration; lower cost and less duplication; simpler batch and streaming; scale; open source at every layer; agents grounded in business data; and a foundation for data intelligence.
+
+And the twenty twenty-six product names to say confidently: Genie for business users, Genie Code for engineers, Agent Bricks for agents, Lakebase for serverless Postgres, Unity Gateway for governed access to models, agents and M C P, Lakeflow for ingestion, pipelines and jobs, OpenSharing for data sharing, and LakeBridge for migration.
+
+Part six. The AI builder toolkit.
+
+If you say you build with A I, expect a follow-up that goes one level deeper. Here are the basics.
+
+Local models. Two rules cover most questions. Rule one is memory: weights, plus the K V cache, plus about fifteen percent overhead. Weights are parameters times bytes per weight. At four-bit, that's a bit over half a byte per weight, so a seventy-billion-parameter model is about forty gigabytes. The K V cache stores attention data for every token already read, so it grows with context length, and at long context it can be tens of gigabytes. Rule two is speed: generating each token reads all the active weights, so the ceiling is memory bandwidth divided by the size of the active weights. That's why a mixture-of-experts model, which has a large total size but only a few billion active parameters per token, runs fast on a Mac with lots of unified memory. Total parameters set the memory you need. Active parameters set the speed.
+
+Quantisation means storing weights in fewer bits. G G U F with Q four K M is the common sweet spot for llama dot c p p and Ollama. M L X four-bit is usually fastest on a Mac. And F P eight and four-bit formats are what G P U servers like v L L M and S G Lang use in production. Every one of these runtimes offers an Open A I compatible A P I, so switching between a local model, Databricks model serving and a hosted A P I is mostly a change of web address and key.
+
+Fine-tuning: LoRA trains small adapter matrices on top of a frozen model, and QLoRA does it on a four-bit base. Fine-tune for style, format and behaviour. Put facts in retrieval, because facts change.
+
+Local or hosted? Pause and answer.
+(Pause: answer out loud.)
+"Local, or an open model, when data can't leave the environment, when the task is high volume and simple, like classification, extraction or embeddings, or when the customer wants to own and fine-tune the model. A frontier model for hard reasoning, coding or long-running agents. In practice, I'd route between them and decide with an evaluation set, not opinions. And on Databricks, open models run inside the customer's governance boundary, so privacy doesn't have to mean a laptop."
+
+AI coding agents. Tools like Claude Code, Codex, Cursor and Gemini C L I share the same building blocks. A project memory file, like Claude dot M D or Agents dot M D, holds the conventions, and the agent reads it every session. Skills are folders with instructions and scripts that load only when needed. That's called progressive disclosure, and Agent Skills is now an open standard that Databricks Genie Code also supports. Subagents have their own context and can work in parallel. Hooks are your own scripts that run on events, like before a command runs. M C P servers connect the agent to tools and data. And permission modes control what it may do: plan mode researches and proposes without changing anything, and auto mode uses a classifier to block risky actions.
+
+M C P, the Model Context Protocol, is an open standard for connecting agents to tools and data. A server offers tools, resources and prompts, over standard input and output for local servers, or streamable H T T P for remote ones. Anthropic donated it to the Agentic A I Foundation under the Linux Foundation in December twenty twenty-five. A two A, the Agent to Agent protocol, started at Google and is now also a Linux Foundation project. The one-liner: M C P connects an agent to tools; A two A connects agents to each other.
+
+Agent safety. Prompt injection is the top risk: instructions hidden in a web page, a document or a tool result that the agent then follows. The dangerous mix is private data, untrusted content, and a way to send data out. Remove any one of the three. Controls: least-privilege tools with the user's own permissions, approval for risky actions, sandboxes with egress limits, allow-listed M C P servers, guardrails and audit logs.
+
+Last question. Walk me through moving a local prototype onto Databricks. Pause and answer.
+(Pause: answer out loud.)
+"I build locally against an Open A I compatible endpoint, so the code doesn't care where the model runs, and I add M L flow tracing and an evaluation set from day one. To move it, I put the data in Delta tables and a search index, and expose lookups as Unity Catalog functions or managed M C P tools. I point the model calls at Foundation Model A P Is, either the same open model, or Claude if quality needs it. I package the agent with Agent Bricks or as a Databricks App, deploy it with bundles, and put Unity Gateway in front for rate limits, budgets and guardrails. The same evaluation set becomes the C I gate, and then the production monitor."
+
+That's the Solutions Architect round. Before the interview: time your About Me, fill in your real numbers for each story, watch the two Ghodsi talks yourself, and prepare a few questions, like what a great first year looks like, and where customers here are getting stuck moving A I from pilot to production. Lead with the outcome, name the trade-off, and show that you build. Good luck.

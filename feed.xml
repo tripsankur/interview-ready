@@ -5,8 +5,8 @@
     <link>https://tripsankur.github.io/interview-ready/</link>
     <atom:link href="https://tripsankur.github.io/interview-ready/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en</language>
-    <description>An eleven-episode audio revision series for senior Databricks interviews: data architect roles at Databricks consulting partners and the Senior Forward Deployed Engineer role. Covers how to answer, Spark and Delta internals, pipelines, Kafka and streaming, governance and networking, design questions, scenario-based questions, STAR stories, and a rapid-fire practice drill.</description>
-    <itunes:summary>An eleven-episode audio revision series for senior Databricks interviews: data architect roles at Databricks consulting partners and the Senior Forward Deployed Engineer role. Covers how to answer, Spark and Delta internals, pipelines, Kafka and streaming, governance and networking, design questions, scenario-based questions, STAR stories, and a rapid-fire practice drill.</itunes:summary>
+    <description>A twelve-episode audio revision series for senior Databricks interviews: data architect roles at Databricks consulting partners, the Databricks Solutions Architect role and the Senior Forward Deployed Engineer role. Covers how to answer, Spark and Delta internals, pipelines, Kafka and streaming, governance and networking, design questions, scenario-based questions, STAR stories, a rapid-fire practice drill, and the AI builder toolkit.</description>
+    <itunes:summary>A twelve-episode audio revision series for senior Databricks interviews: data architect roles at Databricks consulting partners, the Databricks Solutions Architect role and the Senior Forward Deployed Engineer role. Covers how to answer, Spark and Delta internals, pipelines, Kafka and streaming, governance and networking, design questions, scenario-based questions, STAR stories, a rapid-fire practice drill, and the AI builder toolkit.</itunes:summary>
     <itunes:author>Interview Ready</itunes:author>
     <itunes:image href="https://tripsankur.github.io/interview-ready/cover.png"/>
     <image><url>https://tripsankur.github.io/interview-ready/cover.png</url><title>Interview Ready</title><link>https://tripsankur.github.io/interview-ready/</link></image>
@@ -141,10 +141,22 @@
       <itunes:episode>11</itunes:episode>
       <itunes:episodeType>full</itunes:episodeType>
       <description>This is the practice episode. I&#x27;ll ask a question, then leave a pause. Answer out loud during the pause, in under a minute, using a headline first. Then you&#x27;ll hear a short model answer to compare. If you need more time, pause the player. Replay this episode the day before each interview.</description>
-      <enclosure url="https://tripsankur.github.io/interview-ready/episodes/ep11.mp3" length="6733485" type="audio/mpeg"/>
+      <enclosure url="https://tripsankur.github.io/interview-ready/episodes/ep11.mp3" length="6774765" type="audio/mpeg"/>
       <guid isPermaLink="false">interview-ready-ep11-v1</guid>
       <pubDate>Sat, 24 Oct 2026 08:11:00 +0000</pubDate>
-      <itunes:duration>00:14:02</itunes:duration>
+      <itunes:duration>00:14:07</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>12. The Databricks Solutions Architect round, and the AI builder toolkit</title>
+      <itunes:title>The Databricks Solutions Architect round, and the AI builder toolkit</itunes:title>
+      <itunes:episode>12</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>This episode prepares you for a hiring manager interview for a Databricks Solutions Architect role, and then gives you the basics behind any AI builder story: local models, AI coding agents, and the protocols agents use. As always, pause when you hear the gap, answer out loud, then compare.</description>
+      <enclosure url="https://tripsankur.github.io/interview-ready/episodes/ep12.mp3" length="11951661" type="audio/mpeg"/>
+      <guid isPermaLink="false">interview-ready-ep12-v1</guid>
+      <pubDate>Mon, 02 Nov 2026 01:00:00 +0000</pubDate>
+      <itunes:duration>00:24:54</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
