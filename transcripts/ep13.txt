@@ -1,0 +1,69 @@
+Episode 13. The Senior Solutions Architect technical rounds.
+
+You've passed the hiring manager round. This episode prepares you for what comes next: the technical rounds for a Senior Solutions Architect role at Databricks. We'll cover how the process works now, what gets scored, a method for design questions, the questions candidates report, how to handle a live AI-assisted coding round, and how to run the build, demo and pitch. As always, pause when you hear the gap, answer out loud, then compare.
+
+Part one. The process has changed.
+
+Around March twenty twenty-six, Databricks changed its Solutions Architect interview loop. The old loop was a take-home or online coding test, then a technical screen, then a panel, then a presentation. The new loop is: recruiter, hiring manager, then a design and architecture interview, then a live coding assessment that's AI-assisted, then a round called Build, Demo, Pitch, and finally references. The Sydney job posting says it plainly: you will complete a live coding assessment and a platform build during the interview.
+
+So your two technical rounds are most likely design and architecture, then live coding. Build, Demo, Pitch is reportedly a separate platform build, done over about twenty-four hours, followed by a one-hour session. A lot of advice online still describes the old loop, so confirm the format with your recruiter.
+
+Here's what to ask. Are my two technical rounds design and architecture, and live coding? For the coding round: how long is it, is a workspace provided, which AI tools may I use, only the built-in assistant or my own, and may I use the web and documentation? Is there written guidance I can read in advance? For the design round, will you give me a scenario, or should I present an architecture I've built? And who will be on each panel?
+
+One firm rule from Databricks: don't use your current work computer, or any materials from your current employer, for any assignment or demo. Build everything on your own laptop and your own account.
+
+Part two. What gets scored.
+
+No rubric is published, but the same signals come up again and again in candidate reports. One: discovery before solutions. Ask about the outcome, the users, volumes, freshness, concurrency and constraints before you draw or code. Candidates say discovery is scored even in the coding round. Two: business value over technical detail. The most common reason people are rejected is failing to connect the architecture to the customer's goal. Three: owning AI-generated code. Read it before you run it, explain it, and fix it yourself when it breaks. Four: Spark depth, especially explaining the physical plan, joins and memory. Five: breadth across data engineering, warehousing, streaming, machine learning, generative AI, governance and cloud. Six: composure when you don't know something. And seven: willingness to demo. One candidate who refused to demo lost points.
+
+Part three. The design and architecture round.
+
+Design questions are vague on purpose: design a real-time fraud platform for a bank. The interviewer is scoring how you get from a vague brief to a sound design. Use the same seven steps every time, and say them out loud. One, clarify: the goal, the users, and what success looks like. Two, size it: volume, latency and concurrency. Three, constraints: cloud, security, regulation and the team's skills. Four, draw it: sources, ingest, store, serve. Five, deep dive into the hardest part, with trade-offs. Six, operate: governance, monitoring, cost and disaster recovery. And seven, phase it: a proof of concept, then production.
+
+Spend about five minutes on the first three steps before drawing anything. Say your assumptions out loud, and write them in a corner of the board. Always show governance across the bottom of your diagram, and orchestration and CI CD across the top, so you're never asked "and how is it governed?" For each big choice, name the alternative you rejected and why. That's what senior sounds like. And when you don't know a number, say what you'd assume and how you'd check it.
+
+Let's practise. Design real-time card fraud detection for a bank. Pause and answer.
+[PAUSE]
+"First I'd clarify the latency. Does the score have to block the transaction, which means about a hundred milliseconds inline, or can we flag it a few seconds later? Then volume at peak, who acts on alerts, and whether decisions must be explainable. Assuming it must be inline: the scoring call sits in the bank's authorisation system, and calls a model serving endpoint that looks up fresh features from the online feature store. Transactions stream in through Kafka, and Structured Streaming computes rolling features, like spend in the last hour, a new merchant, or distance from the last transaction, and writes them to both the offline feature tables and the online store. The model trains on history in Delta, with features joined point-in-time correctly, tracked in M L flow and registered in Unity Catalog. Confirmed fraud cases come back as labels, and we monitor drift, because fraud patterns change fast. Card numbers are tokenised at ingestion. The trade-off I'd call out: fresher features catch more fraud, but each step closer to real time costs more and is harder to run. So I'd start with streaming features at a few seconds, and only use real-time mode for the few features that truly need it."
+
+Other scenarios to practise the same way: an I o T telemetry platform for a mining or energy company, a customer three-sixty and personalisation platform for a retailer, a data mesh for a large enterprise, and document intelligence that turns millions of P D Fs into structured data.
+
+Part four. Reported technical questions.
+
+Here are the questions candidates report that need a crisp answer.
+
+Read me this physical plan. Pause and answer.
+[PAUSE]
+"I read it from the bottom up, where the data is read. Scan nodes show the table, the columns, the pushed-down filters, and on Delta, how many files were pruned. Exchange means a shuffle, so each Exchange is a stage boundary and network cost. A broadcast exchange feeding a broadcast hash join means the small side is copied to every executor, which is good. A sort-merge join with an exchange and a sort on both sides means both are shuffled and sorted, which is expensive. Hash aggregate usually appears twice, partial before the shuffle and final after. With A Q E on, the plan is adaptive, so the final plan can change at runtime. And a Photon prefix means that step runs in Photon. So I look for unnecessary exchanges, a sort-merge join where a broadcast would do, and scans reading far too much."
+
+During live coding, the job fails with an executor out-of-memory error on a join. Pause and answer.
+[PAUSE]
+"I'd read the error and open the Spark UI for the failed stage. If one task is far bigger than the rest, it's skew: one key, often a null or a default value, holds most of the rows. I'd confirm by counting rows per key, then handle that key separately or let A Q E's skew join split it. If all tasks are big, the partitions are too large, so I'd raise shuffle partitions or set them to auto. If the small side really is small, I'd broadcast it so the big side isn't shuffled. I'd select only the columns I need and filter before the join, and check the join keys aren't duplicated, which multiplies rows. Only then would I move to bigger, memory-optimised nodes. And on serverless, where settings are locked, I'd fix it in the code and explain what I'd change on classic compute."
+
+The customer's architects say serverless is a black box. Pause and answer.
+[PAUSE]
+"I'd find out what worries them, because it's usually security, cost or control. Security: workloads are isolated, private access to their storage goes through network connectivity configurations, egress can be controlled, and the same Unity Catalog permissions and audit logs apply. Cost: every serverless D B U shows up in the billing system tables with tags and budget policies, so it's more visible than classic clusters. Control: you lose cluster tuning, but gain instant start-up and automatic scaling, and the query profile shows exactly what each query did. Then I'd offer to run one real workload both ways and compare cost, run time and audit evidence side by side."
+
+Explain lineage and access control to a bank's chief risk officer. Pause and answer.
+[PAUSE]
+"In their language: who can see what, and can we prove it. Every piece of data has an owner and a rule for who may use it, and those rules are enforced automatically wherever the data is used, in reports, models or by analysts. Sensitive fields like account numbers are masked unless someone is approved. Every access is logged, so we can show an auditor who looked at what, and when. And lineage shows where every number in a regulatory report came from, and which reports are affected if a source is wrong. Then I'd show one live example, because a demo of the evidence beats a description of the technology."
+
+Unity Catalog or Microsoft Purview? They do different jobs, and many Azure customers use both. Unity Catalog enforces access for everything on Databricks: grants, row filters, column masks, and column-level lineage. Purview is an enterprise-wide catalogue across many systems. Govern Databricks data in Unity Catalog, and let Purview scan its metadata for the enterprise view. Enforcement has to sit where the query runs.
+
+A few more topics to have ready. S Q L warehouses: there are serverless, pro and classic types. Default to serverless. The T-shirt size controls how fast one query runs; the minimum and maximum clusters control how many queries run at once. So size up for slow single queries, and scale out for queueing. Lakehouse Federation: query external databases in place through a foreign catalog, which suits discovery, proofs of concept and migrations, but not heavy repeated analytics, which should be ingested. Spark four: A N S I mode is on by default, so bad casts now raise errors, there's a VARIANT type for semi-structured data, and Spark Connect separates the client from the cluster, which is why R D D code doesn't run on serverless. And on A W S, know the equivalents: a customer-managed V P C instead of V Net injection, A W S PrivateLink instead of Azure Private Link, a cross-account I A M role for launching compute, and I A M roles behind Unity Catalog storage credentials.
+
+Part five. The live coding round.
+
+Reports say it runs in a Databricks workspace, using the built-in assistant, Genie Code, in a notebook. You might be given a business domain, then asked to generate synthetic data, join it, compute metrics and build a chart. The AI writes most of the code, and you review, explain and debug it.
+
+Work like this. Restate the problem, and ask about edge cases: ties, nulls, duplicates and time zones. Say your plan in one sentence before anything is generated. Build on a tiny sample you can check by eye. Read the generated code before you run it, and point out one thing you'd change, which shows you're in control. Get a correct version working first, then mention what you'd change at scale. And when something breaks, read the error out loud and fix it yourself, calmly.
+
+Know these patterns cold, because the assistant may get them slightly wrong. Top N per group: row number over a window partitioned by the group, ordered by the measure, with a tie-breaker, then filter. Latest record per key: the same pattern, ordered by the update time descending, keeping row one. Sessionisation: flag each event that comes more than thirty minutes after the previous one using lag, then a running sum of the flags gives the session number. Longest streak of consecutive days: subtract the row number from the date, and every day in an unbroken run gets the same value, so you group by it. And data quality quarantine: when you split valid from invalid rows, remember that a comparison with null returns null, so a plain "not rule" silently drops those rows from both outputs. Include rows where the rule itself is null in the quarantine.
+
+Part six. Build, Demo, Pitch.
+
+Reportedly, you get a brief and about twenty-four hours to build. In the first hour, read the brief twice, and write down the goal, users, constraints and what success means, plus the discovery questions you'll ask. Then pick one use case to demo. A thin slice that works end to end beats a wide one that half works. Build on your own free workspace: synthetic data, a pipeline with quality checks, governance with grants and a mask, a gold table, and a dashboard or a Genie space. Break it on purpose and check it recovers. Write five slides: the problem and its value in dollars, the current state, the lakehouse architecture, the future state, and next steps. Then sleep. Rehearse twice, out loud and timed, and record a backup video of the demo in case something fails live.
+
+In the one-hour session: spend the first ten minutes on discovery, confirming their goals and constraints, and adjust your story to what they say. Then ten minutes of pitch: the problem, the value, and the architecture at the right level for the people in the room. Then about twenty minutes of demo: one story, data in, governed, transformed, insight out, with a clear moment of business value. Then fifteen minutes of questions and objections. When you don't know, say "I'm not sure, I'll confirm and follow up." And finish with next steps: a proof of concept with success criteria, owners and dates.
+
+To wrap up. Confirm the format with your recruiter. Practise the seven-step design method on paper. Rehearse live coding with the AI assistant, deliberately breaking things and fixing them. And build your demo early. Lead with discovery, connect everything to business value, own the code, and show that you build. Good luck.

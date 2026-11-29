@@ -5,8 +5,8 @@
     <link>https://tripsankur.github.io/interview-ready/</link>
     <atom:link href="https://tripsankur.github.io/interview-ready/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en</language>
-    <description>A twelve-episode audio revision series for senior Databricks interviews: data architect roles at Databricks consulting partners, the Databricks Solutions Architect role and the Senior Forward Deployed Engineer role. Covers how to answer, Spark and Delta internals, pipelines, Kafka and streaming, governance and networking, design questions, scenario-based questions, STAR stories, a rapid-fire practice drill, and the AI builder toolkit.</description>
-    <itunes:summary>A twelve-episode audio revision series for senior Databricks interviews: data architect roles at Databricks consulting partners, the Databricks Solutions Architect role and the Senior Forward Deployed Engineer role. Covers how to answer, Spark and Delta internals, pipelines, Kafka and streaming, governance and networking, design questions, scenario-based questions, STAR stories, a rapid-fire practice drill, and the AI builder toolkit.</itunes:summary>
+    <description>A thirteen-episode audio revision series for senior Databricks interviews: data architect roles at Databricks consulting partners, the Databricks Solutions Architect role and the Senior Forward Deployed Engineer role. Covers how to answer, Spark and Delta internals, pipelines, Kafka and streaming, governance and networking, design questions, scenario-based questions, STAR stories, a rapid-fire practice drill, and the AI builder toolkit, and the Senior Solutions Architect technical rounds.</description>
+    <itunes:summary>A thirteen-episode audio revision series for senior Databricks interviews: data architect roles at Databricks consulting partners, the Databricks Solutions Architect role and the Senior Forward Deployed Engineer role. Covers how to answer, Spark and Delta internals, pipelines, Kafka and streaming, governance and networking, design questions, scenario-based questions, STAR stories, a rapid-fire practice drill, and the AI builder toolkit, and the Senior Solutions Architect technical rounds.</itunes:summary>
     <itunes:author>Interview Ready</itunes:author>
     <itunes:image href="https://tripsankur.github.io/interview-ready/cover.png"/>
     <image><url>https://tripsankur.github.io/interview-ready/cover.png</url><title>Interview Ready</title><link>https://tripsankur.github.io/interview-ready/</link></image>
@@ -157,6 +157,18 @@
       <guid isPermaLink="false">interview-ready-ep12-v1</guid>
       <pubDate>Mon, 02 Nov 2026 01:00:00 +0000</pubDate>
       <itunes:duration>00:24:54</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    <item>
+      <title>13. The Senior Solutions Architect technical rounds</title>
+      <itunes:title>The Senior Solutions Architect technical rounds</itunes:title>
+      <itunes:episode>13</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <description>You've passed the hiring manager round. This episode prepares you for the technical rounds for a Senior Solutions Architect role at Databricks: how the process works now, what gets scored, a method for design questions, reported questions, a live AI-assisted coding round, and the build, demo and pitch.</description>
+      <enclosure url="https://tripsankur.github.io/interview-ready/episodes/ep13.mp3" length="7444845" type="audio/mpeg"/>
+      <guid isPermaLink="false">interview-ready-ep13-v1</guid>
+      <pubDate>Mon, 30 Nov 2026 01:00:00 +0000</pubDate>
+      <itunes:duration>00:15:30</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
     </item>
   </channel>
